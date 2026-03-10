@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PORTIFOLIO GABRIEL SANTOS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link
+  rel="icon"
+  href="img/favicon.ico.png"
+  type="image/x-icon"
+  >
+
+  <style>
+ 
+    :root {
+      --bg:        #f2f0eb;       /* off-white quente */
+      --black:     #0d0d0d;
+      --accent:    #ff3c00;       /* laranja-vermelho vibrante */
+      --accent2:   #0062ff;       /* azul elétrico */
+      --yellow:    #ffd400;
+      --text:      #0d0d0d;
+      --muted:     #666;
+      --border:    2px solid #0d0d0d;
+      --sans:      'Outfit', sans-serif;
+      --display:   'Bebas Neue', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      cursor: crosshair; /* ← estilo brutalista */
+    }
+
+    /* ── HEADER ───────────────────────────────────────────────── */
+    header {
+      border-bottom: var(--border);
+      padding: 0 48px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      /* 📌 FLEXBOX — nav horizontal */
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-size: 2.2rem;
+      letter-spacing: .04em;
+      padding: 16px 0;
+      cursor: pointer;
+    }
+    .logo span { color: var(--accent); }
+
+    nav {
+      /* 📌 FLEXBOX — links em linha */
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 0 24px;
+      height: 100%;
+      display: flex; align-items: center;
+      border-left: var(--border);
+      transition: background .15s, color .15s;
+    }
+    nav a:last-child { border-right: var(--border); }
+    nav a:hover { background: var(--black); color: var(--bg); }
+    .nav-cta { background-color: #2360d3;color: #fff !important; }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    .hero {
+      padding: 0 48px;
+      border-bottom: var(--border);
+      min-height: 90vh;
+
+      /*
+       * 📐 CSS GRID — layout assimétrico do hero
+       * Linha 1: título ocupa tudo
+       * Linha 2: texto + imagem
+       */
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero-headline {
+      grid-column: 1 / -1;      /* ← ocupa TODAS as colunas */
+      border-bottom: var(--border);
+      padding: 48px 0;
+
+      /* 📌 FLEXBOX — alinhamento interno */
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .hero-headline h1 {
+      font-family: var(--display);
+      font-size: clamp(5rem, 14vw, 12rem);
+      line-height: .9;
+      letter-spacing: -.01em;
+    }
+    .hero-headline h1 .line-accent { color: var(--accent); }
+    .hero-headline h1 .line-outline {
+      -webkit-text-stroke: 3px var(--black);
+      color: transparent;
+    }
+
+    .hero-left {
+      grid-column: 1;
+      grid-row: 2;
+      border-right: var(--border);
+      padding: 48px 48px 48px 0;
+
+      /* 📌 FLEXBOX — empilha conteúdo */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+    .hero-btns {
+      /* 📌 FLEXBOX — botões lado a lado */
+      display: flex;
+      gap: 0;
+    }
+    .btn-black {
+      background: var(--black); color: var(--bg);
+      border: var(--border); padding: 16px 32px;
+      font-family: var(--sans); font-size: .9rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, color .2s;
+    }
+    .btn-black:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: var(--border); border-left: none;
+      padding: 16px 32px; font-family: var(--sans);
+      font-size: .9rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; cursor: pointer; transition: background .2s;
+    }
+    .btn-ghost:hover { background: var(--yellow); }
+    .nasa {
+      width: 300px;
+      height: auto;
+
+    }
+    .khaos{
+      width: 300px;
+      height: auto;
+    }
+    .aldeias {
+      width: 200px;
+      height: auto;
+    }
+    .evolutech{
+      width: 100px;
+      height: auto;
+    }
+    .danki {
+      width: 150px;
+      height: auto;
+
+    }
+    .debuggy{
+      color:#ffffff;
+    }
+    .analista {
+      color: #ff3c00;
+    }
+    .hero-stats {
+      /* 📌 FLEXBOX — métricas */
+      display: flex;
+      gap: 40px;
+      border-top: var(--border);
+      padding-top: 32px;
+    }
+    .stat-num { font-family: var(--display); font-size: 2.8rem; display: block; }
+    .stat-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+
+    .hero-right {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 48px 0 48px 48px;
+      position: relative;
+    }
+    .hero-visual {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual-text {
+      font-family:'Courier New', Courier, monospace;
+      font-size: 2vw;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(252, 253, 255, 0.15);
+      user-select: none;
+      line-height: 1;
+    }
+    .hero-visual-badge {
+      position: absolute;
+      bottom: 32px; right: 32px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      font-size: .72rem; font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-visual-dot {
+      position: absolute;
+      top: 32px; left: 32px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: .5; }
+    }
+
+    /* ── MARQUEE ──────────────────────────────────────────────── */
+    .marquee {
+      border-top: var(--border);
+      border-bottom: var(--border);
+      background: var(--black);
+      color: var(--bg);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      /* 📌 FLEXBOX — linha infinita */
+      display: flex;
+      gap: 0;
+      animation: marqueeMove 18s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      letter-spacing: .06em;
+      padding: 0 40px;
+      display: flex; align-items: center; gap: 20px;
+      flex-shrink: 0;
+    }
+    .marquee-dot { color: var(--accent); font-size: 1.8rem; }
+    @keyframes marqueeMove {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── TRABALHOS — CSS GRID ─────────────────────────────────── */
+    .works-section { padding: 80px 48px; }
+    .works-header {
+      /* 📌 FLEXBOX — título + botão */
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .works-header h2 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1;
+    }
+
+    /*
+     * 📐 CSS GRID — portfólio estilo magazine
+     * Cada projeto pode ocupar diferentes tamanhos
+     * Experimente mudar o grid-template!
+     */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);  /* ← grade de 12 colunas */
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+
+    .work-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: var(--border);
+    }
+
+    /* Tamanhos diferentes para cada projeto */
+    .work-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+    .work-item:nth-child(2) { grid-column: span 5; }
+    .work-item:nth-child(3) { grid-column: span 5; }
+    .work-item:nth-child(4) { grid-column: span 4; }
+    .work-item:nth-child(5) { grid-column: span 4; }
+    .work-item:nth-child(6) { grid-column: span 4; }
+
+    .work-inner {
+      height: 100%;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .work-item:nth-child(1) .work-inner { min-height: 500px; }
+
+    .work-bg {
+      position: absolute; inset: 0;
+      transition: transform .5s ease;
+    }
+    .work-item:hover .work-bg { transform: scale(1.05); }
+    .w1 { background: linear-gradient(135deg, #e9e8f0, #060686); }
+    .w2 { background: linear-gradient(135deg, #1a0a0a, #1310c0); }
+    .w3 { background: linear-gradient(135deg, #0a1a0a, #1a3c1a); }
+    .w4 { background: linear-gradient(135deg, #1a1a0a, #3c3c14); }
+    .w5 { background: linear-gradient(135deg, #1a0a1a, #3c143c); }
+    .w6 { background: linear-gradient(135deg, #0a1a1a, #143c3c); }
+
+    .work-number {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-family: var(--display);
+      font-size: 5rem;
+      color: rgba(255,255,255,.08);
+      line-height: 1;
+    }
+
+    .work-info {
+      position: relative;
+      z-index: 2;
+      padding: 28px;
+      width: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 100%);
+      transform: translateY(8px);
+      transition: transform .3s;
+    }
+    .work-item:hover .work-info { transform: translateY(0); }
+
+    .work-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .work-info h3 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .work-item:nth-child(1) .work-info h3 { font-size: 2.4rem; }
+    .work-info p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+    .work-arrow {
+      position: absolute;
+      top: 20px; left: 20px;
+      width: 44px; height: 44px;
+      background: var(--bg);
+      border: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transform: rotate(-45deg) scale(0);
+      transition: transform .3s;
+    }
+    .work-item:hover .work-arrow { transform: rotate(0) scale(1); }
+
+    /* ── SERVIÇOS ─────────────────────────────────────────────── */
+    .services {
+      border-top: var(--border);
+      padding: 80px 48px;
+      background: var(--black);
+      color: var(--bg);
+    }
+    .services h2 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 6vw, 5rem);
+      margin-bottom: 60px;
+    }
+    .services h2 span { color: var(--accent); }
+
+    /*
+     * 📐 CSS GRID — grade de serviços
+     * grid-template-columns: repeat(3, 1fr) → 3 colunas iguais
+     */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .service-card {
+      border: 1px solid #2a2a2a;
+      padding: 40px;
+      position: relative;
+      transition: background .25s;
+      cursor: pointer;
+
+      /* 📌 FLEXBOX — layout interno do card */
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .service-card:hover { background: #1a1a1a; }
+
+    .service-num {
+      font-family: var(--display);
+      font-size: 4rem;
+      color: rgba(255,255,255,.08);
+      line-height: 1;
+    }
+    .service-icon { font-size: 2.4rem; }
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+    .service-card p { font-size: .88rem; color: #888; line-height: 1.6; flex: 1; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent);
+      font-size: .82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      text-decoration: none;
+      transition: gap .2s;
+    }
+    .service-link:hover { gap: 16px; }
+
+    /* ── SOBRE / CTA ──────────────────────────────────────────── */
+    .about-cta {
+      border-top: var(--border);
+      padding: 100px 48px;
+      background: var(--yellow);
+
+      /*
+       * 📐 CSS GRID — texto + form lado a lado
+       */
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text .tag {
+      font-size: .75rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; margin-bottom: 20px; display: block;
+    }
+    .about-text h2 {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .about-text p { font-size: 1rem; color: #444; line-height: 1.7; margin-bottom: 32px; }
+
+    .contact-form {
+      /* 📌 FLEXBOX — empilha campos */
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-row {
+      /* 📌 FLEXBOX — 2 campos lado a lado */
+      display: flex;
+      gap: 16px;
+    }
+    .form-field { flex: 1; }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background: var(--black);
+      color: var(--bg);
+      border: var(--border);
+      border-color: var(--black);
+      padding: 14px 18px;
+      font-family: var(--sans);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-field textarea { height: 100px; resize: vertical; }
+    .form-submit {
+      background: var(--black); color: var(--bg);
+      border: var(--border); border-color: var(--black);
+      padding: 16px 32px; font-family: var(--sans); font-size: .9rem;
+      font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s; align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── RODAPÉ ───────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: var(--bg);
+      padding: 60px 48px 0;
+
+      /*
+       * 📐 CSS GRID — rodapé
+       */
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-desc { font-size: .88rem; color: #666; line-height: 1.7; }
+    footer h4 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #555; margin-bottom: 20px; font-weight: 600; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 12px; }
+    footer a { color: #999; text-decoration: none; font-size: .88rem; transition: color .2s; }
+    footer a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid #1f1f1f;
+      margin-top: 48px;
+      padding: 20px 0;
+      grid-column: 1 / -1;
+      /* 📌 FLEXBOX — linha inferior */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .78rem;
+      color: #444;
+    }
+
+    /* ── RESPONSIVO ───────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .works-grid { grid-template-columns: repeat(6, 1fr); }
+      .work-item:nth-child(1) { grid-column: span 6; }
+      .work-item:nth-child(2),
+      .work-item:nth-child(3) { grid-column: span 3; }
+      .work-item:nth-child(4),
+      .work-item:nth-child(5),
+      .work-item:nth-child(6) { grid-column: span 2; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0 24px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 0 24px; }
+      .hero-headline { padding: 32px 0; }
+      .hero-left { grid-column: 1; border-right: none; border-bottom: var(--border); padding: 32px 0; }
+      .hero-right { grid-column: 1; padding: 32px 0; }
+      .works-section, .services, .about-cta { padding: 60px 24px; }
+      .works-grid { grid-template-columns: 1fr; }
+      .work-item { grid-column: span 1 !important; grid-row: span 1 !important; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-cta { grid-template-columns: 1fr; gap: 40px; }
+      footer { grid-template-columns: 1fr 1fr; padding: 48px 24px 0; }
+      .form-row { flex-direction: column; }
+    }
+
+    /* ── ANIMAÇÕES ────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-headline { animation: fadeUp .6s ease both; }
+    .hero-left     { animation: fadeUp .6s .15s ease both; }
+    .hero-right    { animation: fadeUp .6s .3s ease both; }
+    .work-item     { animation: fadeUp .5s ease both; }
+    .work-item:nth-child(1) { animation-delay: .1s; }
+    .work-item:nth-child(2) { animation-delay: .2s; }
+    .work-item:nth-child(3) { animation-delay: .3s; }
+    .work-item:nth-child(4) { animation-delay: .35s; }
+    .work-item:nth-child(5) { animation-delay: .4s; }
+    .work-item:nth-child(6) { animation-delay: .45s; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">GABRIEL<span>SANTOS</span></div>
+    <nav>
+      <a href="https://www.linkedin.com/in/gabriel-disstri-780094248" class="nav-cta">LINKEDIN</a>
+    </nav>
+  </header>
+
+  <!-- HERO — CSS GRID ASSIMÉTRICO -->
+  <section class="hero">
+    <div class="hero-headline">
+      <h1>
+        <span class="line-accent">SOBRE</span><br/>
+        MIM
+        <span class="line-outline"></span><br/>
+      
+      </h1>
+    </div>
+
+    <div class="hero-left">
+      <div>
+        <p class="hero-desc">
+Formado em Tecnologia da Informação, atualmente graduando em Analise e Desenvolvimento de Sistemas (previsão de conclusão em 2026), confundador da EvoluTech, participante de projeto alinhado à Agenda 2030 da ONU e integrante de um projeto internacional da NASA.    
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">5+ Anos</span>
+          <span class="stat-label">Em Tecnologia</span>
+        </div>
+        <div>
+          <span class="stat-num">3 Formações</span>
+          <span class="stat-label">Em TI</span>
+        </div>
+        <div>
+          <span class="stat-num">inglês nível C1</span>
+          <span class="stat-label">IELTS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual">
+        <p class="hero-visual-text">"Tecnologia, inovação e aprendizado contínuo para criar soluções que fazem a diferença." </p>
+      </div>
+    </div>
+    <div class="works-header">
+      <h3><br/><span style="color:var(--accent)">CONHECIMENTO EM:</span></h3>
+    </div>
+  </section>
+
+  
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <!-- Repetido para criar loop infinito -->
+      <span class="marquee-item">Linux <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">MySQL <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Servidor Web <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">PHP <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Debian <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">MariaDB <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">CSS Grid <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Flexbox <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Design Responsivo <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">UI/UX Design <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">JavaScript <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Linux <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- PORTFÓLIO — CSS GRID de 12 colunas -->
+  <section class="works-section">
+    <div class="works-header">
+      <h2>PROJETOS QUE JÁ<br/><span style="color:var(--accent)">PARTICIPEI ↓</span></h2>
+    </div>
+
+    <div class="works-grid">
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w1"></div>
+          <span class="work-number">01</span>
+          <div class="work-arrow">🚀</div>
+          <div class="work-info">
+            <img src="img/nasa.png" class="nasa">
+            <span class="work-tag">Projeto internacional</span>
+            <h3>NASA Human Exploration Rover Challenge</h3>
+            <h4 class="debuggy">Atuei como integrante do projeto Debuggy Car, iniciativa que conquistou reconhecimento da NASA e possibilitou, pela primeira vez na história, a participação de estudantes baianos na NASA Human Exploration Rover Challenge, no Alabama (EUA). A experiência envolveu trabalho em equipe, desenvolvimento técnico e aplicação prática de conceitos de engenharia e resolução de problemas. </h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w2"></div>
+          <span class="work-number">02</span>
+          <div class="work-arrow">☘️</div>
+          <div class="work-info">
+            <img src="img/aldeias.jpg" class="aldeias">
+            <span class="work-tag" style="background:var(--accent2)">Projeto Nacional</span>
+            <h3>Agenda 2030 (17 ODS) - ONU</h3>
+            <b><p>Participação em iniciativa de engajamento juvenil alinhada à Agenda 2030 da ONU, promovida pela Aldeias Infantis SOS.
+Desenvolvimento de projeto sustentável com foco em impacto ambiental e social, baseado nos Objetivos de Desenvolvimento Sustentável (ODS)..</p></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w3"></div>
+          <span class="work-number">03</span>
+          <div class="work-arrow">🖥️</div>
+          <div class="work-info">
+            <img src="img/Evolutech.png" class="evolutech">
+            <span class="work-tag" style="background:#4a9e6b">Projeto Local</span>
+            <h3>EvoluTech</h3>
+            <b><p>Cofundador do projeto EvoluTech, iniciativa voltada à coleta, recondicionamento, reaproveitamento e descarte ambientalmente correto de equipamentos eletrônicos.
+O projeto surgiu a partir de uma iniciativa alinhada à Agenda 2030 da ONU e foi posteriormente estruturado como Trabalho de Conclusão de Curso (TCC).
+Devido ao impacto e organização do modelo operacional, o projeto evoluiu e atualmente é uma das opções de estágio interno para alunos do curso técnico (CEEPTIC), permitindo aplicação prática de manutenção, logística reversa e inclusão digital.</p></b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="works-header">
+      <h2>ATIVIDADES<br/><span style="color:var(--accent)">EXTRACURRICULARES ↓</span></h2>
+    </div>
+    <div class="works-grid">
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w6"></div>
+          <span class="work-number">01</span>
+          <div class="work-arrow"> 🏆 </div>
+          <div class="work-info">
+            <img src="img/khaos.png" class="khaos">
+            <span class="work-tag" style="background:var(--accent2)">Hobby pessoal</span>
+            <h3>Muay Thai – Equipe premiada (FMTT/FBJJMMA 2025)</h3>
+           <b><p>Praticante de Muay Thai na equipe Khaos Muay Thai, reconhecida como Melhor Equipe do estado da Bahia pela premiação "Melhores do Ano" Pela FMTT/FBJJMMA, realizada no estado da Bahia.</p></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w4"></div>
+          <span class="work-number">02</span>
+          <div class="work-arrow">📚</div>
+          <div class="work-info">
+            <img src="img/danki.png" class="danki">
+            <span class="work-tag" style="background:#e8a020">CURSO COMPLEMENTAR</span>
+            <h3>Curso de Desenvolvimento Web Full Stack – em andamento</h3>
+            <b><p>
+              Formação complementar realizada na Danki Code, com foco no desenvolvimento de aplicações web completas utilizando tecnologias como React, Python, SQL Server, Docker e fundamentos de backend.
+            </p></b>
+          </div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-inner">
+          <div class="work-bg w4"></div>
+          <span class="work-number">03</span>
+          <div class="work-arrow">📚</div>
+          <div class="work-info">
+            <img src="img/robo.png" class="danki">
+            <span class="work-tag" style="background:#d4350d">EVENTO</span>
+            <h3>RoboCup Brasil </h3>
+            <b><p>
+              Selecionado para participar do evento "Robótica", o maior evento de robótica da América Latina, com acesso a demonstrações, competições e projetos de inovação em robótica e inteligência artificial.
+            </p></b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="services">
+    <h2>HABILIDADES <span>TECNICAS</span></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <span class="service-icon">📈</span>
+        <h3>Gestão e Desenvolvimento de Projetos</h3>
+        <p>Planejamento, organização e desenvolvimento de projetos tecnológicos, desde a análise de requisitos até a implementação de soluções, garantindo eficiência e qualidade nas entregas.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <span class="service-icon">💻</span>
+        <h3>Desenvolvimento Web</h3>
+        <p>HTML, CSS e JavaScript modernos. CSS Grid e Flexbox para layouts complexos e totalmente responsivos em todos os dispositivos.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <span class="service-icon">🛢</span>
+        <h3>DESENVOLVIMENTO BACKEND / BANCO DE DADOS</h3>
+        <p> PHP, MySQL, MariaDB. Desenvolvimento e manutenção de aplicações backend, modelagem, otimização de bancos de dados e integração entre sistemas.</p>
+        <a href="#" class="service-link"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO — CSS GRID -->
+  <section class="about-cta">
+    <div class="about-text">
+      <span class="tag">Vamos trabalhar juntos</span>
+      <h2>COMO POSSO AJUDAR O SEU NEGÓCIO A EVOLUIR?</h2>
+      <h4>Conte-me sobre o seu projeto. </h4>
+    </div>
+
+    <form id="contactForm" class="contact-form">
+      <div class="form-row">
+        <div class="form-field"><input type="text" placeholder="Seu nome" /></div>
+        <div class="form-field"><input type="email" placeholder="E-mail" /></div>
+      </div>
+    
+      <div class="form-field">
+        <select>
+          <option>Tipo de projeto…</option>
+          <option>Site / Landing Page</option>
+          <option>E-commerce</option>
+          <option>Pagina Web</option>
+          <option>Aplicativo</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    
+      <div class="form-field">
+        <textarea placeholder="Descreva seu projeto…"></textarea>
+      </div>
+    
+      <button type="submit" class="form-submit">Enviar mensagem →</button>
+
+<p id="msg-enviada" style="display:none; color: green; margin-top:10px;">
+  ✓ Mensagem enviada com sucesso!
+</p>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+    
+      const mensagem = document.getElementById("msg-enviada");
+    
+      // mostra mensagem
+      mensagem.style.display = "block";
+    
+      // limpa formulário
+      this.reset();
+    
+      // faz a mensagem sumir depois de 3s
+      setTimeout(function() {
+        mensagem.style.display = "none";
+      }, 3000);
+    });
+    </script>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div>
+      <span class="footer-logo">GABRIEL<span>SANTOS</span></span>
+      <b><p class="footer-desc">Desenvolvedor Full Stack | Técnico em TI | </p> </b><span class="analista">Analista de Sistemas em formação 👨‍🎓</span>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">UI/UX Design</a></li>
+        <li><a href="#">Desenvolvimento</a></li>
+        <li><a href="#">Aplicação Web</a></li>
+        <li><a href="#">Gestão de Projetos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">gabrieldisstri@gmail.com</a></li>
+        <li><a href="#">(71) 9951-5898</a></li>
+      </ul>
+    </div>
+    <div>
+    
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Gabriel Santos </span>
+      <span>Salvador, BA</span>
+    </div>
+  </footer>
+
+</body>
+</html>
